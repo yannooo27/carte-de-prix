@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartes Pricing Réutilisables</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Conteneur où les cartes seront injectées -->
+  <div id="pricing-container"></div>
+
+  <script>
+    // Fonction Card réutilisable
+    function Card(title, price, features) {
+      // Création de l’élément parent
+      const card = document.createElement("div");
+      card.className = "card";
+
+      // Titre
+      const h2 = document.createElement("h2");
+      h2.className = "card-title";
+      h2.textContent = title;
+      card.appendChild(h2);
+
+      // Prix
+      const p = document.createElement("p");
+      p.className = "card-price";
+      p.textContent = price;
+      card.appendChild(p);
+
+      // Liste des features
+      const ul = document.createElement("ul");
+      ul.className = "card-features";
+      features.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+
+      // Bouton
+      const btn = document.createElement("button");
+      btn.className = "card-btn";
+      btn.textContent = "Démarrer l'essai";
+      card.appendChild(btn);
+
+      return card;
+    }
+
+    // Sélection du conteneur
+    const container = document.getElementById("pricing-container");
+
+    // Création et ajout des cartes
+    container.appendChild(Card("Forfait de base", "9,99 $/mois", [
+      "1 Go de stockage",
+      "Assistance de base",
+      "Toutes les fonctionnalités principales"
+    ]));
+
+  
+  </script>
+
+</body>
+</html>
